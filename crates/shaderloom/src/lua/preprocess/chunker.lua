@@ -32,7 +32,7 @@ local function emit_raw(frags, src)
         -- quirk with first newline of multiline strings being ignored
         src = "\n" .. src
     end
-    table.insert(frags, ("emit_raw[[%s]]"):format(src))
+    table.insert(frags, ("emit_raw%s"):format(embed_lua_multiline(src)))
 end
 
 local function emit(frags, src)
